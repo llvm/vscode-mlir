@@ -334,6 +334,8 @@ export class MLIRContext implements vscode.Disposable {
    */
   async resolvePath(filePath: string, defaultPath: string,
                     workspaceFolder: vscode.WorkspaceFolder): Promise<string> {
+    // Expand `${workspaceFolder}` since VS Code doesn't substitute variables in
+    // extension settings automatically.
     if (workspaceFolder) {
       filePath = filePath.replace(/\$\{workspaceFolder\}/g,
                                   workspaceFolder.uri.fsPath);
